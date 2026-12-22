@@ -315,3 +315,8 @@ body.sheet-open .toast{top:84px;bottom:auto}
   .tiles{grid-template-columns:1fr 1fr}
   .addgrid{grid-template-columns:repeat(4,1fr);gap:7px}
 }
+
+@media print{
+  .sec:has(button[data-act="print"]){display:none!important}
+  .sec:has(.sec-head h2){break-inside:avoid}
+}
