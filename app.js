@@ -642,7 +642,7 @@ function renderPay(){
     h += '<div class="sec"><div class="card"><div class="pay-line"><span class="l">طريقة حساب يوم الغياب<small>'+esc(p.absenceRate.note)+'</small></span><span class="v num">'+fmt2(p.absenceRate.rate)+'</span></div></div></div>';
   }
 
-  h += '<div class="sec"><button class="btn" data-act="print">'+ic('down',19)+' نزّل الشهر PDF</button>'+
+  h += '<div class="sec noprint"><button class="btn" data-act="print">'+ic('down',19)+' نزّل الشهر PDF</button>'+
     '<div class="hero-sub" style="color:var(--muted);margin-top:8px;font-size:11.5px;text-align:center">هيفتح نافذة الطباعة — اختار «حفظ كـ PDF».</div></div>';
 
   /* day by day */
@@ -659,7 +659,7 @@ function renderPay(){
     }
     d.setDate(d.getDate()+1);
   }
-  h += '<div class="sec"><div class="sec-head"><h2>يوم بيوم</h2><span class="num" style="font-size:12px;color:var(--muted)">'+rows.length+' يوم</span></div>'+
+  h += '<div class="sec" style="break-before:page"><div class="sec-head"><h2>يوم بيوم</h2><span class="num" style="font-size:12px;color:var(--muted)">'+rows.length+' يوم</span></div>'+
     (rows.length?'<div class="card rows">'+rows.join('')+'</div>':'<div class="card"><div class="empty">مفيش أيام متسجلة الشهر ده.</div></div>')+'</div>';
   return h;
 }
